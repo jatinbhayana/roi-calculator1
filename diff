@@ -1,0 +1,48 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ROI Calculator</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    .box { padding: 20px; border: 1px solid #ccc; border-radius: 10px; width: 400px; }
+    input[type=range] { width: 100%; }
+    .result { margin-top: 20px; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>ROI Calculator</h2>
+  
+  <label>Choose Fixed ROI (%): <span id="fixedVal">6</span>%</label>
+  <input type="range" id="fixedSlider" min="0" max="12" value="6" step="1">
+
+  <div class="result">
+    Investor Return: <span id="returnVal"></span>%
+  </div>
+</div>
+
+<script>
+function calculateReturn(F) {
+  let P = 30; // fixed profit assumption
+  let S = (12 - F) / 12;
+  return (F + (P * 0.8 * S)).toFixed(2);
+}
+
+let fixedSlider = document.getElementById("fixedSlider");
+let fixedVal = document.getElementById("fixedVal");
+let returnVal = document.getElementById("returnVal");
+
+function update() {
+  let F = parseFloat(fixedSlider.value);
+  fixedVal.textContent = F;
+  returnVal.textContent = calculateReturn(F);
+}
+
+fixedSlider.oninput = update;
+update();
+</script>
+
+</body>
+</html>
